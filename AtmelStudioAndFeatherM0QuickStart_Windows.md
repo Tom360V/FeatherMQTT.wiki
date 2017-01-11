@@ -38,6 +38,8 @@ In the asf wizard add IOPORT module
 from complete Device_Startup directory from project
 * In Solution Explorer, right click on Device_Startup and choose Remove
 * Choose Delete
+* Check if there is a main.c AND a src/main.c, if not, skip next step
+* righclick on main.c in and choose Remove, then Delete the file
 
 ## Build the project
 * Press F7, project will be build, without error, and with a few (10?) warnings
@@ -52,3 +54,25 @@ from complete Device_Startup directory from project
 * Below "Device signature", click Read
 * EXPECTED that device signature is read and appears in the textbox, should be "0x10010305"
 * Close window
+
+## Blink a LED
+* add some code to src/main.c
+`
+#include <asf.h>
+
+#define MY_LED    IOPORT_CREATE_PIN(IOPORT_PORTA, 17)
+
+int main (void)
+{
+    system_init();
+    ioport_init();
+    ioport_set_pin_dir(MY_LED, IOPORT_DIR_OUTPUT);
+
+    while (1)
+    {
+        ioport_set_pin_level(MY_LED, true);
+    }
+}
+`
+* Build the project, F7
+* No errors should appear
