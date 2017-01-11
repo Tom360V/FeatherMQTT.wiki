@@ -57,22 +57,21 @@ from complete Device_Startup directory from project
 
 ## Blink a LED
 * add some code to src/main.c
-`
-#include <asf.h>
+'
+    #include <asf.h>
+    #define MY_LED    IOPORT_CREATE_PIN(IOPORT_PORTA, 17)
 
-#define MY_LED    IOPORT_CREATE_PIN(IOPORT_PORTA, 17)
-
-int main (void)
-{
-    system_init();
-    ioport_init();
-    ioport_set_pin_dir(MY_LED, IOPORT_DIR_OUTPUT);
-
-    while (1)
+    int main (void)
     {
-        ioport_set_pin_level(MY_LED, true);
+        system_init();
+        ioport_init();
+        ioport_set_pin_dir(MY_LED, IOPORT_DIR_OUTPUT);
+
+        while (1)
+        {
+            ioport_set_pin_level(MY_LED, true);
+        }
     }
-}
 `
 * Build the project, F7
 * No errors should appear
