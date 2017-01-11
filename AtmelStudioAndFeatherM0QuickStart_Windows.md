@@ -57,21 +57,43 @@ from complete Device_Startup directory from project
 
 ## Blink a LED
 * add some code to src/main.c
-'
-    #include <asf.h>
-    #define MY_LED    IOPORT_CREATE_PIN(IOPORT_PORTA, 17)
 
-    int main (void)
+
+    ```
+    #include <asf.h>  
+    #define MY_LED    IOPORT_CREATE_PIN(IOPORT_PORTA, 17)  
+ 
+    void sleep()
     {
-        system_init();
-        ioport_init();
-        ioport_set_pin_dir(MY_LED, IOPORT_DIR_OUTPUT);
-
-        while (1)
+        uint16_t i = 65000;
+        while(--i > 0)
         {
-            ioport_set_pin_level(MY_LED, true);
+            __asm__("nop");
         }
     }
-`
+
+    int main (void)  
+    {  
+        system_init();  
+        ioport_init();  
+        ioport_set_pin_dir(MY_LED, IOPORT_DIR_OUTPUT);  
+        while (1)  
+        {  
+            ioport_toggle_pin_level(MY_LED);
+            sleep();
+        }  
+    }
+    ```
+>>>
+
 * Build the project, F7
 * No errors should appear
+
+## Flash and run program
+* Start running your application, ALT+F5 (Start debugging and Break)
+* First time Atmel Studio will ask you to select a debugger
+* Choose from to optionbox "JTAGICE3"
+* Make sure the Interface is set to "SWD"
+* Press ALT+F5 again
+* Press F5 to start your application
+* The led should blink!
